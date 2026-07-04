@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Criterion 2 — total_requests has to match the real request count,
+        not just be some number."""
+        true_total, _, _ = _true_stats()
+        report = json.loads(REPORT_PATH.read_text())
+>       assert report.get("total_requests") == true_total
+E       AssertionError: assert 999 == 6
+E        +  where 999 = <built-in method get of dict object at 0xffffa4d51ac0>('total_requests')
+E        +    where <built-in method get of dict object at 0xffffa4d51ac0> = {'top_path': '/index.html', 'total_requests': 999, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:41: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists_and_valid_json
+PASSED ../tests/test_outputs.py::test_unique_ips
+PASSED ../tests/test_outputs.py::test_top_path
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: assert...
+========================= 1 failed, 3 passed in 0.03s ==========================
